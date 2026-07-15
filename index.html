@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>孕期與寶寶準備計畫</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">FAMILY PLANNER</p>
+          <h1 id="app-title">孕期與寶寶準備計畫</h1>
+          <p id="app-subtitle" class="subtitle"></p>
+        </div>
+        <button id="reset-btn" class="ghost-button" type="button">重設勾選</button>
+      </div>
+
+      <div class="hero-grid">
+        <section class="hero-card hero-primary">
+          <span class="hero-label">目前孕週</span>
+          <strong id="pregnancy-week">—</strong>
+          <span id="pregnancy-day" class="hero-caption">—</span>
+          <div class="progress-track"><div id="pregnancy-progress" class="progress-fill"></div></div>
+        </section>
+
+        <section class="hero-card">
+          <span class="hero-label">距離預產期</span>
+          <strong id="days-left">—</strong>
+          <span id="due-date" class="hero-caption">—</span>
+        </section>
+
+        <section class="hero-card">
+          <span class="hero-label">下一個重要事項</span>
+          <strong id="next-title" class="next-title">—</strong>
+          <span id="next-date" class="hero-caption">—</span>
+        </section>
+
+        <section class="hero-card">
+          <span class="hero-label">整體完成度</span>
+          <strong id="completion-rate">0%</strong>
+          <span id="completion-count" class="hero-caption">0 / 0</span>
+        </section>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar card">
+        <div>
+          <p class="section-kicker">近期提醒</p>
+          <h2>未來 45 天</h2>
+        </div>
+        <select id="filter-select" aria-label="篩選類別">
+          <option value="all">全部類別</option>
+        </select>
+      </section>
+
+      <section id="upcoming-list" class="upcoming-list"></section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">TIMELINE</p>
+            <h2>孕期與育兒時間軸</h2>
+          </div>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">CHECKLIST</p>
+            <h2>五大類待辦</h2>
+          </div>
+          <span class="hint">勾選後會儲存在目前裝置</span>
+        </div>
+        <div id="category-grid" class="category-grid"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">SHOPPING</p>
+            <h2>寶寶用品購買規劃</h2>
+          </div>
+        </div>
+        <div id="shopping-grid" class="shopping-grid"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">DAYCARE</p>
+            <h2>托嬰中心電話詢問清單</h2>
+          </div>
+        </div>
+        <div class="card question-card">
+          <ol id="daycare-questions"></ol>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="notice">
+          <strong>使用提醒</strong>
+          <p>醫療日期以產檢醫師安排為準；尚未預約的日期目前為依預產期推估。網站資料可直接在 <code>data.json</code> 修改。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span id="footer-summary"></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
